@@ -1,0 +1,42 @@
+﻿name: Prepare Linux Spatial Libraries
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-libraries:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare compatible Expat library
+        run: |
+          mkdir -p vendor/linux-x86_64
+
+          docker run --rm \
+            -v "$PWD/vendor/linux-x86_64:/output" \
+            amazonlinux:2023 \
+            bash -ec '
+              dnf install -y expat binutils
+              cp -L /usr/lib64/libexpat.so.1 /output/libexpat.so.1
+              cp /usr/share/licenses/expat/* /output/
+              readelf -V /output/libexpat.so.1
+              ldd /output/libexpat.so.1
+            '
+
+      - name: Verify generated library
+        run: |
+          file vendor/linux-x86_64/libexpat.so.1
+          ls -lh vendor/linux-x86_64/
+
+      - name: Upload spatial libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ugatrack-linux-libraries
+          path: vendor/linux-x86_64/
+          if-no-files-found: error
