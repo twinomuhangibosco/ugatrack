@@ -23,6 +23,11 @@ env = environ.Env(
 environ.Env.read_env(BASE_DIR / ".env")
 
 # Windows spatial library configuration
+# ==========================================
+# SPATIAL LIBRARY CONFIGURATION
+# ==========================================
+
+# Windows spatial library configuration
 if os.name == "nt":
     POSTGRES_BIN = env("POSTGRES_BIN")
 
@@ -38,9 +43,45 @@ if os.name == "nt":
 
     GDAL_LIBRARY_PATH = env("GDAL_LIBRARY_PATH")
     GEOS_LIBRARY_PATH = env("GEOS_LIBRARY_PATH")
+
     os.environ["PROJ_DATA"] = env("PROJ_DATA")
     os.environ["PROJ_LIB"] = env("PROJ_DATA")
     os.environ["GDAL_DATA"] = env("GDAL_DATA")
+
+# Linux spatial library configuration (Vercel)
+elif os.name == "posix":
+    from importlib.util import find_spec
+
+    for package, pattern, setting in (
+        ("rasterio", "libgdal*.so*", "GDAL_LIBRARY_PATH"),
+        ("shapely", "libgeos_c*.so*", "GEOS_LIBRARY_PATH"),
+    ):
+        spec = find_spec(package)
+
+        if spec and spec.origin:
+            package_root = Path(spec.origin).parent.parent
+            library_dir = package_root / f"{package}.libs"
+
+            libraries = sorted(library_dir.glob(pattern))
+
+            if libraries:
+                globals()[setting] = str(libraries[0])
+
+    rasterio_spec = find_spec("rasterio")
+
+    if rasterio_spec and rasterio_spec.origin:
+        rasterio_dir = Path(rasterio_spec.origin).parent
+
+        proj_dir = rasterio_dir / "proj_data"
+        gdal_dir = rasterio_dir / "gdal_data"
+
+        if proj_dir.is_dir():
+            os.environ["PROJ_DATA"] = str(proj_dir)
+            os.environ["PROJ_LIB"] = str(proj_dir)
+
+        if gdal_dir.is_dir():
+            os.environ["GDAL_DATA"] = str(gdal_dir)
+
 
 
 # Quick-start development settings - unsuitable for production
@@ -102,18 +143,16 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-
 ROOT_URLCONF = 'ugatrack.urls'
 
 TEMPLATES = [
