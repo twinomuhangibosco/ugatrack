@@ -1,0 +1,15 @@
+.ugatrack/
+.venv/
+venv/
+.env
+.env.*
+.git/
+.vscode/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.bak
+*.log
+*.sqlite3
+staticfiles/
+media/
