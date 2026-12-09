@@ -50,6 +50,20 @@ if os.name == "nt":
 
 # Linux spatial library configuration (Vercel)
 elif os.name == "posix":
+    import ctypes
+
+    expat_library = (
+        BASE_DIR / "vendor" / "linux-x86_64" / "libexpat.so.1"
+    )
+
+    if expat_library.is_file():
+        ctypes.CDLL(
+            str(expat_library),
+            mode=ctypes.RTLD_GLOBAL
+        )
+    elif os.environ.get("VERCEL") == "1":
+        raise RuntimeError("Bundled Expat library is missing.")
+
     from importlib.util import find_spec
 
     for package, pattern, setting in (
