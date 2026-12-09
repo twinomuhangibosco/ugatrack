@@ -1,0 +1,16 @@
+﻿name: Test Vercel Connectivity
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-vercel:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test DNS
+        run: nslookup ugatrack.vercel.app
+
+      - name: Test Django Admin
+        run: |
+          curl -v -I --connect-timeout 15 --max-time 30 https://ugatrack.vercel.app/admin/
