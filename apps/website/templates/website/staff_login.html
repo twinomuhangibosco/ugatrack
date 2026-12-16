@@ -1,0 +1,222 @@
+{% extends "website/base.html" %}
+
+{% block title %}
+Staff Login | UGA-TRACK
+{% endblock %}
+
+{% block content %}
+
+<main class="staff-login-section">
+
+    <div class="staff-login-layout">
+
+        <section class="staff-introduction">
+
+            <span class="staff-eyebrow">
+                UGATEC SOLUTIONS
+            </span>
+
+            <h1>
+                UGA-TRACK<br>
+                <span>Staff Portal</span>
+            </h1>
+
+            <p>
+                Internal operations, administration
+                and management platform for authorized
+                UGA-TRACK personnel.
+            </p>
+
+            <div class="staff-feature">
+
+                <span class="staff-feature-icon">01</span>
+
+                <div>
+                    <h3>Operations Management</h3>
+                    <p>
+                        Manage tracking services,
+                        devices and fleet operations.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="staff-feature">
+
+                <span class="staff-feature-icon">02</span>
+
+                <div>
+                    <h3>Customer Management</h3>
+                    <p>
+                        Support customer accounts,
+                        subscriptions and service delivery.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="staff-feature">
+
+                <span class="staff-feature-icon">03</span>
+
+                <div>
+                    <h3>Management and Reporting</h3>
+                    <p>
+                        Access authorized operational,
+                        financial and management information.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="staff-development-label">
+                Planned staff portal capabilities
+            </div>
+
+        </section>
+
+        <section class="staff-login-card">
+
+            <div class="staff-shield">
+
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     aria-hidden="true">
+
+                    <path d="M24 4L42 11V23
+                             C42 34 33 41 24 45
+                             C15 41 6 34 6 23V11Z"/>
+
+                    <path d="M16 24L22 30L33 18"/>
+
+                </svg>
+
+            </div>
+
+            <div class="staff-card-heading">
+
+                <span class="eyebrow">
+                    INTERNAL ACCESS
+                </span>
+
+                <h2>Staff Login</h2>
+
+                <p>
+                    Internal Operations and Management Portal
+                </p>
+
+            </div>
+
+            <div class="staff-login-notice">
+
+                Staff authentication is currently
+                under development. Sign-in is not
+                yet available.
+
+            </div>
+
+            <fieldset disabled class="login-fields">
+
+                <label for="staff-username">
+                    Staff username or email
+                </label>
+
+                <div class="staff-input-group">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="7" r="4"/>
+
+                        <path d="M4 21V18
+                                 A8 8 0 0 1 20 18V21"/>
+
+                    </svg>
+
+                    <input id="staff-username"
+                           type="text"
+                           placeholder="Enter staff username">
+
+                </div>
+
+                <label for="staff-password">
+                    Password
+                </label>
+
+                <div class="staff-input-group">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+
+                        <rect x="5" y="10"
+                              width="14" height="11"
+                              rx="2"/>
+
+                        <path d="M8 10V6
+                                 A4 4 0 0 1 16 6V10"/>
+
+                    </svg>
+
+                    <input id="staff-password"
+                           type="password"
+                           placeholder="Enter your password">
+
+                </div>
+
+                <div class="staff-login-options">
+
+                    <span>
+                        Password recovery coming soon
+                    </span>
+
+                </div>
+
+                <button type="button"
+                        class="button staff-signin-button">
+
+                    Staff Sign In
+
+                </button>
+
+            </fieldset>
+
+            <div class="staff-security-message">
+
+                <strong>Authorized personnel only</strong>
+
+                <p>
+                    Staff accounts will be provisioned
+                    by authorized administrators.
+                    Public staff registration is not permitted.
+                </p>
+
+            </div>
+
+            <a href="{% url 'website:home' %}"
+               class="login-back">
+
+                Back to Homepage
+
+            </a>
+
+            <div class="login-footer">
+
+                Powered by UGATEC SOLUTIONS
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}
