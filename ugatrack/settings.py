@@ -140,6 +140,7 @@ if os.environ.get("VERCEL") == "1":
 # Application definition
 
 INSTALLED_APPS = [
+    "apps.website.apps.WebsiteConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

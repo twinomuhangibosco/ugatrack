@@ -1,0 +1,398 @@
+﻿{% extends "website/base.html" %}
+
+{% block title %}
+UGA-TRACK | Intelligent Tracking and Fleet Management
+{% endblock %}
+
+{% block content %}
+
+<main>
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                INTELLIGENT TRACKING TECHNOLOGY
+            </span>
+
+            <h1>
+                Track smarter.<br>
+                Manage better.<br>
+                <span>Stay connected.</span>
+            </h1>
+
+            <p>
+                An integrated platform for vehicle tracking,
+                asset protection, fleet management and
+                operational intelligence.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#solutions"
+                   class="button button-primary">
+                    Explore Solutions
+                </a>
+
+                <a href="{% url 'website:user_login' %}"
+                   class="button button-outline">
+                    User Login
+                </a>
+
+            </div>
+
+            <div class="development-status">
+
+                <span class="status-dot"></span>
+
+                Platform currently under development
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-preview">
+
+            <div class="preview-header">
+
+                <strong>
+                    UGA-TRACK Command Centre
+                </strong>
+
+                <span>DEMO</span>
+
+            </div>
+
+            <svg viewBox="0 0 500 300"
+                 class="tracking-map"
+                 role="img"
+                 aria-label="Illustrative vehicle tracking map">
+
+                <defs>
+
+                    <pattern id="grid"
+                             width="25"
+                             height="25"
+                             patternUnits="userSpaceOnUse">
+
+                        <path d="M25 0H0V25"
+                              fill="none"
+                              stroke="#23465e"
+                              stroke-width="1"/>
+
+                    </pattern>
+
+                </defs>
+
+                <rect width="500" height="300"
+                      fill="#102c40"/>
+
+                <rect width="500" height="300"
+                      fill="url(#grid)"/>
+
+                <g fill="none"
+                   stroke="#39576b"
+                   stroke-width="10">
+
+                    <path d="M0 65L160 120L330 40L500 90"/>
+
+                    <path d="M80 0L160 120L220 300"/>
+
+                    <path d="M0 230L160 120L390 210L500 160"/>
+
+                    <path d="M330 0L330 40L390 210L420 300"/>
+
+                </g>
+
+                <path d="M80 65L160 120L330 40L390 210"
+                      fill="none"
+                      stroke="#22d3ee"
+                      stroke-width="4"
+                      stroke-dasharray="8 5"/>
+
+                <g fill="#22d3ee"
+                   stroke="#ffffff"
+                   stroke-width="2">
+
+                    <circle cx="80" cy="65" r="8"/>
+
+                    <circle cx="160" cy="120" r="8"/>
+
+                    <circle cx="330" cy="40" r="8"/>
+
+                    <circle cx="390" cy="210" r="8"/>
+
+                </g>
+
+                <g fill="#e2e8f0" font-size="13">
+
+                    <text x="95" y="55">Vehicle 01</text>
+
+                    <text x="175" y="110">Vehicle 02</text>
+
+                    <text x="345" y="30">Asset 01</text>
+
+                    <text x="300" y="235">Vehicle 03</text>
+
+                </g>
+
+            </svg>
+
+            <div class="preview-metrics">
+
+                <div>
+                    <small>Tracking</small>
+                    <strong>GPS</strong>
+                </div>
+
+                <div>
+                    <small>Operations</small>
+                    <strong>Fleet</strong>
+                </div>
+
+                <div>
+                    <small>Protection</small>
+                    <strong>Assets</strong>
+                </div>
+
+            </div>
+
+            <p class="preview-note">
+                Illustrative dashboard - not live tracking data.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="solutions section" id="solutions">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                OUR PLANNED SOLUTIONS
+            </span>
+
+            <h2>One platform. Complete visibility.</h2>
+
+            <p>
+                Designed for individuals, businesses,
+                fleet operators and enterprises.
+            </p>
+
+        </div>
+
+        <div class="solutions-grid">
+
+            <article class="solution-card">
+
+                <span class="solution-icon">GPS</span>
+
+                <h3>Real-Time GPS Tracking</h3>
+
+                <p>
+                    Monitor vehicle and asset locations
+                    through an integrated tracking platform.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">FLT</span>
+
+                <h3>Fleet Management</h3>
+
+                <p>
+                    Centralize fleet operations, journeys
+                    and vehicle utilization.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">SEC</span>
+
+                <h3>Vehicle Security</h3>
+
+                <p>
+                    Support asset protection through
+                    security alerts and authorized controls.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">FUEL</span>
+
+                <h3>Fuel Management</h3>
+
+                <p>
+                    Monitor fuel consumption, expenditure
+                    and operational accountability.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">GDN</span>
+
+                <h3>Guardian Tracking</h3>
+
+                <p>
+                    Support personal safety through
+                    consent-based location sharing.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">VL</span>
+
+                <h3>VoiceLink Communication</h3>
+
+                <p>
+                    Enable authorized communication
+                    with compatible connected devices.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">MNT</span>
+
+                <h3>Maintenance Management</h3>
+
+                <p>
+                    Manage servicing schedules, maintenance
+                    records and vehicle condition.
+                </p>
+
+            </article>
+
+            <article class="solution-card">
+
+                <span class="solution-icon">AI</span>
+
+                <h3>Intelligent Analytics</h3>
+
+                <p>
+                    Transform operational information
+                    into actionable business insights.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about section" id="about">
+
+    <div class="container about-content">
+
+        <span class="eyebrow">
+            ABOUT UGA-TRACK
+        </span>
+
+        <h2>
+            Technology built for a connected world.
+        </h2>
+
+        <p>
+            UGA-TRACK is a tracking and fleet management
+            platform being developed by UGATEC SOLUTIONS
+            to support individuals and organizations
+            in managing mobility, security and assets.
+        </p>
+
+        <p>
+            Customer registration and commercial services
+            will become available following implementation
+            and security testing.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="access-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                ACCOUNT ACCESS
+            </span>
+
+            <h2>Access your UGA-TRACK portal</h2>
+
+            <p>
+                Separate access for customers and
+                authorized personnel.
+            </p>
+
+        </div>
+
+        <div class="access-grid">
+
+            <article class="access-card">
+
+                <span class="solution-icon">USER</span>
+
+                <h3>Customer Portal</h3>
+
+                <p>
+                    Designed for individual customers,
+                    businesses, fleet managers and enterprises.
+                </p>
+
+                <a href="{% url 'website:user_login' %}"
+                   class="button button-primary">
+                    User Login
+                </a>
+
+            </article>
+
+            <article class="access-card">
+
+                <span class="solution-icon">STAFF</span>
+
+                <h3>Staff Portal</h3>
+
+                <p>
+                    Restricted access for authorized
+                    UGA-TRACK personnel.
+                </p>
+
+                <a href="{% url 'admin:login' %}"
+                   class="button button-dark">
+                    Staff Login
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+{% endblock %}

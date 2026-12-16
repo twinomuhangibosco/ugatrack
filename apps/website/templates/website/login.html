@@ -1,0 +1,87 @@
+﻿{% extends "website/base.html" %}
+
+{% block title %}
+User Login | UGA-TRACK
+{% endblock %}
+
+{% block content %}
+
+<main class="login-section">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            UGA-TRACK
+        </div>
+
+        <span class="eyebrow">
+            CUSTOMER PORTAL
+        </span>
+
+        <h1>Welcome back</h1>
+
+        <p class="login-description">
+            Sign in to your UGA-TRACK account.
+        </p>
+
+        <div class="login-notice">
+            Customer authentication is currently
+            under development.
+        </div>
+
+        <fieldset disabled class="login-fields">
+
+            <label for="username">
+                Username or email address
+            </label>
+
+            <input id="username"
+                   type="text"
+                   placeholder="Enter your username or email">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input id="password"
+                   type="password"
+                   placeholder="Enter your password">
+
+            <div class="login-options">
+
+                <label class="remember-me">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <span>Forgot password?</span>
+
+            </div>
+
+            <button type="button"
+                    class="button button-primary login-button">
+                Sign In
+            </button>
+
+        </fieldset>
+
+        <p class="login-help">
+            Customer registration and password recovery
+            will become available when the authentication
+            module is completed.
+        </p>
+
+        <a class="login-back"
+           href="{% url 'website:home' %}">
+            Back to Homepage
+        </a>
+
+        <div class="login-footer">
+            Powered by UGATEC SOLUTIONS
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}
